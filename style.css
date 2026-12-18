@@ -1,9 +1,14 @@
 
-/* =========================================
-   ROYAL WEDDING - FOUR ROTATING COLOUR THEMES
-   ========================================= */
+/* ==================================================
+   AJAY & SRISHTI - ROYAL WEDDING WEBSITE
+   FOUR AUTOMATICALLY ROTATING LUXURY THEMES
+   ================================================== */
 
-/* THEME 1: SAGE GREEN & CHAMPAGNE GOLD */
+
+/* ==================================================
+   THEME 1 - SAGE GREEN & CHAMPAGNE GOLD
+   ================================================== */
+
 :root[data-theme="sage"] {
     --forest: #263F35;
     --deep-green: #1C3028;
@@ -20,7 +25,11 @@
     --border: rgba(185, 154, 93, 0.4);
 }
 
-/* THEME 2: BLUSH ROSE & ROSE GOLD */
+
+/* ==================================================
+   THEME 2 - BLUSH ROSE & ROSE GOLD
+   ================================================== */
+
 :root[data-theme="rose"] {
     --forest: #704653;
     --deep-green: #4D303B;
@@ -37,7 +46,11 @@
     --border: rgba(185, 130, 124, 0.4);
 }
 
-/* THEME 3: ROYAL BLUE & ANTIQUE GOLD */
+
+/* ==================================================
+   THEME 3 - ROYAL BLUE & ANTIQUE GOLD
+   ================================================== */
+
 :root[data-theme="blue"] {
     --forest: #263B61;
     --deep-green: #172846;
@@ -54,7 +67,11 @@
     --border: rgba(180, 147, 79, 0.4);
 }
 
-/* THEME 4: TERRACOTTA & CHAMPAGNE CREAM */
+
+/* ==================================================
+   THEME 4 - TERRACOTTA & CHAMPAGNE CREAM
+   ================================================== */
+
 :root[data-theme="terracotta"] {
     --forest: #855344;
     --deep-green: #60392F;
@@ -71,17 +88,1034 @@
     --border: rgba(185, 141, 88, 0.4);
 }
 
-/* Smooth colour transitions */
-body,
+
+/* ==================================================
+   GLOBAL SETTINGS
+   ================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--ivory);
+    color: var(--ink);
+    overflow-x: hidden;
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
 section,
-header,
 footer,
-button,
-a,
-.card,
-.event-card {
+.event-card,
+.venue-card,
+.rsvp-card,
+.drive-gallery-card {
     transition:
         background-color 0.5s ease,
         color 0.5s ease,
         border-color 0.5s ease;
+}
+
+::selection {
+    background: var(--champagne);
+    color: var(--deep-green);
+}
+
+
+/* ==================================================
+   TOP DECORATIVE PATTERN
+   ================================================== */
+
+.top-pattern {
+    height: 7px;
+    width: 100%;
+    background: linear-gradient(
+        90deg,
+        var(--deep-green),
+        var(--champagne),
+        var(--forest),
+        var(--champagne),
+        var(--deep-green)
+    );
+}
+
+
+/* ==================================================
+   NAVIGATION
+   ================================================== */
+
+.nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    min-height: 75px;
+    padding: 12px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--ivory);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+}
+
+.brand {
+    font-family: 'Cinzel', serif;
+    font-size: 29px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--forest);
+}
+
+.brand span {
+    color: var(--gold);
+    font-family: 'Great Vibes', cursive;
+    font-size: 34px;
+    margin: 0 3px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.nav-links a {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--forest);
+    position: relative;
+    padding: 8px 0;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+
+/* ==================================================
+   HERO SECTION
+   ================================================== */
+
+.hero {
+    min-height: 690px;
+    padding: 110px 20px 95px;
+    background:
+        radial-gradient(
+            ellipse at center,
+            var(--ivory) 0%,
+            var(--pale-sage) 65%,
+            var(--light-sage) 100%
+        );
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+}
+
+.hero::before,
+.hero::after {
+    content: "❖";
+    position: absolute;
+    color: var(--gold);
+    font-size: 190px;
+    opacity: 0.09;
+    pointer-events: none;
+}
+
+.hero::before {
+    top: 30px;
+    left: 3%;
+}
+
+.hero::after {
+    bottom: 20px;
+    right: 3%;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 850px;
+    animation: fadeUp 1.3s ease;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(65px, 9vw, 112px);
+    font-weight: 400;
+    line-height: 1.25;
+    color: var(--forest);
+    margin: 15px 0;
+}
+
+.hero h1 span {
+    color: var(--gold);
+    font-family: 'Cinzel', serif;
+    font-size: 0.55em;
+}
+
+.hero-date {
+    font-family: 'Cinzel', serif;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    color: var(--forest);
+    margin-top: 15px;
+}
+
+.hero-date b {
+    color: var(--gold);
+    padding: 0 8px;
+}
+
+.hero-place {
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+.ornament {
+    color: var(--gold);
+    font-size: 15px;
+    letter-spacing: 3px;
+    margin: 30px 0;
+}
+
+.invite {
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    line-height: 2.1;
+    color: var(--ink);
+    margin-bottom: 30px;
+}
+
+.elephant {
+    position: absolute;
+    color: var(--gold);
+    opacity: 0.19;
+    font-size: 90px;
+    top: 43%;
+}
+
+.elephant-left {
+    left: 7%;
+}
+
+.elephant-right {
+    right: 7%;
+    transform: scaleX(-1);
+}
+
+.mandala {
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+.mandala::before,
+.mandala::after {
+    content: "";
+    position: absolute;
+    inset: 25px;
+    border: 1px dashed var(--gold);
+    border-radius: 50%;
+}
+
+.mandala::after {
+    inset: 65px;
+}
+
+.scroll {
+    position: absolute;
+    bottom: 25px;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--muted);
+}
+
+.scroll span {
+    color: var(--gold);
+    font-size: 17px;
+    margin-left: 8px;
+}
+
+
+/* ==================================================
+   BUTTONS
+   ================================================== */
+
+.gold-btn {
+    display: inline-block;
+    padding: 14px 29px;
+    background: linear-gradient(
+        135deg,
+        var(--gold),
+        var(--champagne),
+        var(--gold)
+    );
+    color: var(--deep-green);
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border: 1px solid var(--champagne);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.gold-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    filter: brightness(1.06);
+}
+
+.gold-btn.dark {
+    background: var(--gold);
+    color: var(--deep-green);
+    margin-top: 25px;
+}
+
+
+/* ==================================================
+   COUNTDOWN SECTION
+   ================================================== */
+
+.countdown-section {
+    padding: 65px 20px;
+    text-align: center;
+    background: var(--forest);
+    color: var(--white);
+}
+
+.countdown-section .eyebrow {
+    color: var(--champagne);
+}
+
+.countdown-section h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 35px;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 32px;
+}
+
+.countdown div {
+    display: flex;
+    flex-direction: column;
+    min-width: 75px;
+}
+
+.countdown strong {
+    font-family: 'Cinzel', serif;
+    font-size: 43px;
+    font-weight: 500;
+    color: var(--champagne);
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+}
+
+.countdown span {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--white);
+}
+
+.countdown i {
+    font-size: 27px;
+    color: var(--gold);
+    font-style: normal;
+}
+
+
+/* ==================================================
+   COMMON SECTION SETTINGS
+   ================================================== */
+
+.section {
+    padding: 100px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 55px;
+}
+
+.section-heading h2 {
+    font-family: 'Cinzel', serif;
+    color: var(--forest);
+    font-size: clamp(24px, 4vw, 36px);
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.divider {
+    color: var(--gold);
+    font-size: 25px;
+    margin: 20px 0;
+}
+
+.small-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 30px;
+}
+
+
+/* ==================================================
+   OUR STORY
+   ================================================== */
+
+.story {
+    background: var(--ivory);
+}
+
+.story-grid {
+    max-width: 850px;
+    margin: auto;
+}
+
+.story-copy {
+    padding: 45px;
+    text-align: center;
+    background: var(--pale-sage);
+    border: 1px solid var(--border);
+    position: relative;
+}
+
+.story-copy::before,
+.story-copy::after {
+    content: "❖";
+    display: block;
+    color: var(--gold);
+    font-size: 22px;
+    margin: 0 auto 20px;
+}
+
+.story-copy::after {
+    margin: 20px auto 0;
+}
+
+.story-copy p {
+    max-width: 680px;
+    margin: 0 auto 20px;
+    font-size: 15px;
+    line-height: 2;
+    color: var(--ink);
+}
+
+.story-copy .script {
+    font-family: 'Great Vibes', cursive;
+    font-size: 29px;
+    color: var(--forest);
+    line-height: 1.7;
+}
+
+.story-copy .script b {
+    font-weight: 400;
+    font-size: 38px;
+}
+
+
+/* ==================================================
+   CELEBRATION EVENTS
+   ================================================== */
+
+.events {
+    background: var(--cream);
+}
+
+.event-grid {
+    max-width: 1150px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.event-card {
+    background: var(--ivory);
+    border: 1px solid var(--border);
+    padding: 40px 25px;
+    text-align: center;
+    position: relative;
+    transition: all 0.35s ease;
+}
+
+.event-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+}
+
+.event-card.featured {
+    background: var(--forest);
+    color: var(--white);
+    border-color: var(--gold);
+}
+
+.event-icon {
+    color: var(--gold);
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.event-date {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+.event-card h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 24px;
+    color: var(--forest);
+    margin-bottom: 15px;
+}
+
+.event-card.featured h3 {
+    color: var(--champagne);
+}
+
+.event-card p:last-child {
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--muted);
+}
+
+.event-card.featured p:last-child {
+    color: rgba(255,255,255,0.85);
+}
+
+
+/* ==================================================
+   VENUE
+   ================================================== */
+
+.venue {
+    background: var(--pale-sage);
+    padding: 90px 8%;
+}
+
+.venue-card {
+    max-width: 950px;
+    margin: auto;
+    background: var(--forest);
+    padding: 12px;
+    box-shadow: 0 15px 45px rgba(0,0,0,0.1);
+}
+
+.venue-art {
+    padding: 65px 25px;
+    text-align: center;
+    border: 1px solid var(--gold);
+    outline: 1px solid var(--gold);
+    outline-offset: -8px;
+    color: var(--white);
+}
+
+.mini-elephants {
+    font-size: 42px;
+    color: var(--champagne);
+    margin-bottom: 25px;
+}
+
+.venue-art .eyebrow {
+    color: var(--champagne);
+}
+
+.venue-art h2 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(25px, 5vw, 39px);
+    font-weight: 500;
+    color: var(--champagne);
+    margin: 15px 0;
+}
+
+.venue-art p:not(.eyebrow) {
+    font-size: 15px;
+    line-height: 2;
+    color: var(--white);
+}
+
+
+/* ==================================================
+   PHOTO GALLERY
+   ================================================== */
+
+.gallery {
+    background: var(--ivory);
+}
+
+.gallery .section-heading .small-note {
+    line-height: 1.9;
+}
+
+.drive-gallery-card {
+    max-width: 950px;
+    margin: auto;
+    padding: 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    background: var(--pale-sage);
+    border: 1px solid var(--border);
+}
+
+.drive-icon {
+    font-size: 48px;
+}
+
+.drive-content {
+    flex: 1;
+}
+
+.drive-content .eyebrow {
+    margin-bottom: 5px;
+}
+
+.drive-content h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 21px;
+    color: var(--forest);
+    margin-bottom: 8px;
+}
+
+.drive-content p:last-child {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.drive-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 25px;
+}
+
+
+/* ==================================================
+   RSVP SECTION
+   ================================================== */
+
+.rsvp {
+    background: var(--cream);
+    padding: 100px 20px;
+}
+
+.rsvp-card {
+    max-width: 850px;
+    margin: auto;
+    padding: 65px 25px;
+    text-align: center;
+    background: var(--forest);
+    border: 1px solid var(--gold);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+}
+
+.rsvp-card .eyebrow {
+    color: var(--champagne);
+}
+
+.rsvp-card h2 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(28px, 5vw, 40px);
+    font-weight: 500;
+    color: var(--champagne);
+    margin: 15px 0;
+}
+
+.rsvp-card > p:not(.eyebrow) {
+    font-size: 14px;
+    color: var(--white);
+    margin-bottom: 30px;
+}
+
+.rsvp-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.whatsapp {
+    display: inline-block;
+    padding: 13px 25px;
+    border: 1px solid var(--champagne);
+    color: var(--champagne);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+.whatsapp:hover {
+    background: var(--champagne);
+    color: var(--deep-green);
+    transform: translateY(-3px);
+}
+
+
+/* ==================================================
+   FOOTER
+   ================================================== */
+
+footer {
+    padding: 45px 20px;
+    text-align: center;
+    background: var(--deep-green);
+    color: var(--white);
+    border-top: 3px solid var(--gold);
+}
+
+footer .brand {
+    color: var(--champagne);
+    margin-bottom: 10px;
+}
+
+footer p {
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-top: 8px;
+    color: rgba(255,255,255,0.8);
+}
+
+
+/* ==================================================
+   ANIMATIONS
+   ================================================== */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==================================================
+   TABLET RESPONSIVENESS
+   ================================================== */
+
+@media (max-width: 900px) {
+
+    .nav {
+        padding: 12px 4%;
+    }
+
+    .nav-links {
+        gap: 17px;
+    }
+
+    .nav-links a {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .section {
+        padding: 75px 5%;
+    }
+
+    .event-grid {
+        gap: 15px;
+    }
+
+    .event-card {
+        padding: 30px 15px;
+    }
+
+    .elephant {
+        font-size: 65px;
+    }
+
+    .drive-gallery-card {
+        flex-wrap: wrap;
+    }
+}
+
+
+/* ==================================================
+   MOBILE RESPONSIVENESS
+   ================================================== */
+
+@media (max-width: 600px) {
+
+    html {
+        scroll-padding-top: 110px;
+    }
+
+    .nav {
+        position: sticky;
+        top: 0;
+        min-height: auto;
+        padding: 10px 12px;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .brand {
+        font-size: 24px;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 7px 16px;
+    }
+
+    .nav-links a {
+        font-size: 9px;
+        padding: 3px 0;
+    }
+
+    .hero {
+        min-height: 650px;
+        padding: 85px 15px;
+    }
+
+    .hero h1 {
+        font-size: 67px;
+    }
+
+    .hero-date {
+        font-size: 14px;
+        letter-spacing: 2px;
+    }
+
+    .hero-place {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    .invite {
+        font-size: 12px;
+    }
+
+    .elephant {
+        top: 12%;
+        font-size: 42px;
+    }
+
+    .elephant-left {
+        left: 5%;
+    }
+
+    .elephant-right {
+        right: 5%;
+    }
+
+    .mandala {
+        width: 290px;
+        height: 290px;
+    }
+
+    .countdown-section {
+        padding: 55px 10px;
+    }
+
+    .countdown {
+        gap: 9px;
+    }
+
+    .countdown div {
+        min-width: 55px;
+    }
+
+    .countdown strong {
+        font-size: 28px;
+    }
+
+    .countdown span {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .countdown i {
+        font-size: 18px;
+    }
+
+    .section {
+        padding: 65px 18px;
+    }
+
+    .section-heading {
+        margin-bottom: 35px;
+    }
+
+    .section-heading h2 {
+        font-size: 25px;
+    }
+
+    .story-copy {
+        padding: 30px 20px;
+    }
+
+    .story-copy p {
+        font-size: 13px;
+    }
+
+    .event-grid {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+    }
+
+    .event-card {
+        padding: 35px 25px;
+    }
+
+    .venue {
+        padding: 60px 15px;
+    }
+
+    .venue-art {
+        padding: 55px 15px;
+    }
+
+    .drive-gallery-card {
+        padding: 28px 20px;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .drive-content {
+        width: 100%;
+    }
+
+    .drive-gallery-card .gold-btn {
+        width: 100%;
+        text-align: center;
+        font-size: 10px;
+    }
+
+    .rsvp {
+        padding: 65px 15px;
+    }
+
+    .rsvp-card {
+        padding: 50px 18px;
+    }
+
+    .rsvp-buttons {
+        flex-direction: column;
+    }
+
+    .rsvp-buttons a {
+        width: 100%;
+        max-width: 260px;
+    }
+
+    footer {
+        padding: 35px 15px;
+    }
+}
+
+
+/* ==================================================
+   SMALL MOBILE DEVICES
+   ================================================== */
+
+@media (max-width: 360px) {
+
+    .hero h1 {
+        font-size: 55px;
+    }
+
+    .countdown {
+        gap: 5px;
+    }
+
+    .countdown div {
+        min-width: 48px;
+    }
+
+    .countdown strong {
+        font-size: 24px;
+    }
+
+    .nav-links {
+        gap: 6px 11px;
+    }
+
+}
+
+
+/* ==================================================
+   ACCESSIBILITY - REDUCED MOTION
+   ================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
 }
