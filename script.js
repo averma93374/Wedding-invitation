@@ -1,10 +1,13 @@
 
 /* =========================================
-   ROYAL WEDDING - AUTOMATIC THEME ROTATION
-   One theme per new visit
+   AJAY & SRISHTI - WEDDING WEBSITE
+   COUNTDOWN + THEME SUPPORT
    ========================================= */
 
 (function () {
+    "use strict";
+
+    // Four wedding themes
     const themes = [
         "sage",
         "rose",
@@ -12,52 +15,94 @@
         "terracotta"
     ];
 
-    const sessionKey = "wedding_current_theme";
-    const lastThemeKey = "wedding_last_theme";
+    // Check the theme already selected for this visit
+    const currentTheme = document.documentElement.getAttribute("data-theme");
 
-    try {
-        // Keep the same theme during the current visit
-        let selectedTheme = sessionStorage.getItem(sessionKey);
+    if (!themes.includes(currentTheme)) {
+        document.documentElement.setAttribute("data-theme", "sage");
+    }
 
-        // Select a new theme only when starting a new visit
-        if (!selectedTheme) {
-            const lastTheme = localStorage.getItem(lastThemeKey);
+    // Wedding date: 10 February 2027
+    // Midnight Indian Standard Time (UTC +05:30)
+    const weddingDate = new Date("2027-02-10T00:00:00+05:30").getTime();
 
-            // Avoid showing the same theme on consecutive visits
-            let availableThemes = themes.filter(
-                theme => theme !== lastTheme
-            );
+    function updateCountdown() {
 
-            if (availableThemes.length === 0) {
-                availableThemes = themes;
-            }
+        const now = Date.now();
+        const distance = weddingDate - now;
 
-            selectedTheme = availableThemes[
-                Math.floor(Math.random() * availableThemes.length)
-            ];
+        const daysElement = document.getElementById("days");
+        const hoursElement = document.getElementById("hours");
+        const minutesElement = document.getElementById("minutes");
+        const secondsElement = document.getElementById("seconds");
 
-            // Save the selected theme for this visit
-            sessionStorage.setItem(sessionKey, selectedTheme);
-
-            // Remember the theme for the next visit
-            localStorage.setItem(lastThemeKey, selectedTheme);
+        if (!daysElement || !hoursElement ||
+            !minutesElement || !secondsElement) {
+            return;
         }
 
-        // Apply the selected theme to the website
-        document.documentElement.setAttribute(
-            "data-theme",
-            selectedTheme
+        if (distance <= 0) {
+            daysElement.textContent = "000";
+            hoursElement.textContent = "00";
+            minutesElement.textContent = "00";
+            secondsElement.textContent = "00";
+            return;
+        }
+
+        const days = Math.floor(
+            distance / (1000 * 60 * 60 * 24)
         );
 
-    } catch (error) {
-        // Fallback if browser storage is unavailable
-        const randomTheme = themes[
-            Math.floor(Math.random() * themes.length)
-        ];
-
-        document.documentElement.setAttribute(
-            "data-theme",
-            randomTheme
+        const hours = Math.floor(
+            (distance % (1000 * 60 * 60 * 24)) /
+            (1000 * 60 * 60)
         );
+
+        const minutes = Math.floor(
+            (distance % (1000 * 60 * 60)) /
+            (1000 * 60)
+        );
+
+        const seconds = Math.floor(
+            (distance % (1000 * 60)) / 1000
+        );
+
+        daysElement.textContent = String(days).padStart(3, "0");
+        hoursElement.textContent = String(hours).padStart(2, "0");
+        minutesElement.textContent = String(minutes).padStart(2, "0");
+        secondsElement.textContent = String(seconds).padStart(2, "0");
     }
+
+    // Start countdown immediately
+    updateCountdown();
+
+    // Refresh every second
+    setInterval(updateCountdown, 1000);
+
+    // Smooth scrolling for navigation
+    document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+
+        link.addEventListener("click", function (event) {
+
+            const targetId = this.getAttribute("href");
+
+            if (!targetId || targetId === "#") {
+                return;
+            }
+
+            const target = document.querySelector(targetId);
+
+            if (target) {
+                event.preventDefault();
+
+                target.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+            }
+
+        });
+
+    });
+
 })();
