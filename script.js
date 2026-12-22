@@ -7,21 +7,6 @@
 (function () {
     "use strict";
 
-    // Four wedding themes
-    const themes = [
-        "sage",
-        "rose",
-        "blue",
-        "terracotta"
-    ];
-
-    // Check the theme already selected for this visit
-    const currentTheme = document.documentElement.getAttribute("data-theme");
-
-    if (!themes.includes(currentTheme)) {
-        document.documentElement.setAttribute("data-theme", "sage");
-    }
-
     // Wedding date: 10 February 2027
     // Midnight Indian Standard Time (UTC +05:30)
     const weddingDate = new Date("2027-02-10T00:00:00+05:30").getTime();
