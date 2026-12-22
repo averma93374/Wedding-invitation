@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,53 +9,30 @@
 
     <title>Ajay & Srishti | Royal Wedding Invitation</title>
 
-    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
 
-    <!-- Apply theme before loading the stylesheet -->
+    <!-- Theme selection: runs before CSS loads -->
     <script>
-    <script>
-(function () {
-    const themes = [
-        "sage",
-        "blue",
-        "lavender",
-        "burgundy"
-    ];
+    (function () {
+        const themes = ["sage", "blue", "lavender", "burgundy"];
+        const key = "wedding_theme_index";
 
-    try {
-        let index = Number(
-            localStorage.getItem("wedding_theme_index")
-        );
+        try {
+            let index = Number(localStorage.getItem(key));
 
-        if (!Number.isInteger(index) ||
-            index < 0 ||
-            index >= themes.length) {
-            index = 0;
+            if (!Number.isInteger(index) || index < 0 || index >= themes.length) {
+                index = 0;
+            }
+
+            document.documentElement.setAttribute("data-theme", themes[index]);
+
+            localStorage.setItem(key, String((index + 1) % themes.length));
+        } catch (error) {
+            document.documentElement.setAttribute("data-theme", "sage");
         }
-
-        const theme = themes[index];
-
-        document.documentElement.setAttribute(
-            "data-theme",
-            theme
-        );
-
-        localStorage.setItem(
-            "wedding_theme_index",
-            String((index + 1) % themes.length)
-        );
-
-    } catch (error) {
-        document.documentElement.setAttribute(
-            "data-theme",
-            "sage"
-        );
-    }
-})();
-</script>
+    })();
     </script>
 
     <link rel="stylesheet" href="style.css">
@@ -78,7 +56,7 @@
 
 <main>
 
-    <!-- HERO SECTION -->
+    <!-- HERO -->
     <section id="home" class="hero">
 
         <div class="elephant elephant-left">♘</div>
@@ -86,7 +64,7 @@
         <div class="mandala"></div>
 
         <div class="hero-content">
-            <p class="eyebrow">THE ROYAL WEDDING OF</p>
+            <p class="eyebrow">शुभ मंगल परिणय</p>
 
             <h1>Ajay <span>&</span> Srishti</h1>
 
@@ -118,38 +96,18 @@
     <section class="countdown-section">
 
         <p class="eyebrow">THE COUNTDOWN</p>
-
         <h2>Until Our Forever Begins</h2>
 
         <div id="countdown" class="countdown">
-
-            <div>
-                <strong id="days">000</strong>
-                <span>DAYS</span>
-            </div>
-
+            <div><strong id="days">000</strong><span>DAYS</span></div>
             <i>:</i>
-
-            <div>
-                <strong id="hours">00</strong>
-                <span>HOURS</span>
-            </div>
-
+            <div><strong id="hours">00</strong><span>HOURS</span></div>
             <i>:</i>
-
-            <div>
-                <strong id="minutes">00</strong>
-                <span>MINUTES</span>
-            </div>
-
+            <div><strong id="minutes">00</strong><span>MINUTES</span></div>
             <i>:</i>
-
-            <div>
-                <strong id="seconds">00</strong>
-                <span>SECONDS</span>
-            </div>
-
+            <div><strong id="seconds">00</strong><span>SECONDS</span></div>
         </div>
+
     </section>
 
     <!-- OUR STORY -->
@@ -162,7 +120,6 @@
         </div>
 
         <div class="story-grid">
-
             <div class="story-copy">
                 <p>
                     Some journeys begin with a moment, some with a smile,
@@ -180,7 +137,6 @@
                     <b>Ajay & Srishti</b>
                 </p>
             </div>
-
         </div>
 
     </section>
@@ -236,15 +192,12 @@
     <section id="venue" class="section venue">
 
         <div class="venue-card">
-
             <div class="venue-art">
 
                 <div class="mini-elephants">♘ &nbsp; ♘</div>
 
                 <p class="eyebrow">THE VENUE</p>
-
                 <h2>Jass Grand Hotel</h2>
-
                 <div class="divider">❖</div>
 
                 <p>
@@ -252,16 +205,14 @@
                     Bareilly, Uttar Pradesh
                 </p>
 
-                <a
-                    class="gold-btn dark"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    href="https://maps.app.goo.gl/uivLuofnjLdwWxRw6">
+                <a class="gold-btn dark"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   href="https://maps.app.goo.gl/uivLuofnjLdwWxRw6">
                     Open in Google Maps
                 </a>
 
             </div>
-
         </div>
 
     </section>
@@ -270,18 +221,14 @@
     <section id="photos" class="gallery section">
 
         <div class="section-heading">
-
             <p class="eyebrow">MEMORIES</p>
-
             <h2>Wedding Photo Gallery</h2>
-
             <div class="divider">❖</div>
 
             <p class="small-note">
                 We will keep adding our favourite moments here.
                 Open the album to view and download photos from Google Drive.
             </p>
-
         </div>
 
         <div class="drive-gallery-card">
@@ -294,13 +241,12 @@
                 <p>Haldi • Mehndi • Sangeet • Wedding • Engagement</p>
             </div>
 
-            <!-- Add your Google Drive album URL below -->
-            <a
-                id="driveButton"
-                class="gold-btn"
-                href="#"
-                target="_blank"
-                rel="noopener noreferrer">
+            <!-- Replace # with your Google Drive album URL -->
+            <a id="driveButton"
+               class="gold-btn"
+               href="#"
+               target="_blank"
+               rel="noopener noreferrer">
                 View & Download Photos
             </a>
 
@@ -319,7 +265,6 @@
         <div class="rsvp-card">
 
             <p class="eyebrow">YOUR PRESENCE IS OUR GIFT</p>
-
             <h2>Will you join us?</h2>
 
             <p>
@@ -332,11 +277,10 @@
                     Call to RSVP
                 </a>
 
-                <a
-                    class="whatsapp"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    href="https://wa.me/919557741097?text=Hello%20Ajay%2C%20I%27d%20love%20to%20RSVP%20for%20your%20wedding">
+                <a class="whatsapp"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   href="https://wa.me/919557741097?text=Hello%20Ajay%2C%20I%27d%20love%20to%20RSVP%20for%20your%20wedding">
                     WhatsApp RSVP
                 </a>
 
@@ -348,15 +292,10 @@
 
 </main>
 
-<!-- FOOTER -->
 <footer>
-
     <div class="brand">A <span>&</span> S</div>
-
     <p>10 • 02 • 2027</p>
-
     <p>Made with love for our forever.</p>
-
 </footer>
 
 <script src="script.js"></script>
