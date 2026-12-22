@@ -27,6 +27,48 @@
 
 
 /* ==================================================
+   THEME 2 - ROYAL BLUE & GOLD
+   ================================================== */
+
+:root[data-theme="blue"] {
+    --forest: #263E65;
+    --deep-green: #172844;
+    --sage: #6685AA;
+    --light-sage: #DCE5F0;
+    --pale-sage: #EDF2F8;
+    --champagne: #D6B879;
+    --gold: #B99A5D;
+    --ivory: #FAF9F5;
+    --cream: #F0F1F4;
+    --ink: #303B50;
+    --muted: #747F90;
+    --white: #FFFFFF;
+    --border: rgba(185, 154, 93, 0.4);
+}
+
+
+/* ==================================================
+   THEME 3 - LAVENDER & PEARL SILVER
+   ================================================== */
+
+:root[data-theme="lavender"] {
+    --forest: #655477;
+    --deep-green: #40344F;
+    --sage: #A99ABF;
+    --light-sage: #E5DDEB;
+    --pale-sage: #F5F1F7;
+    --champagne: #C9C9D0;
+    --gold: #A9A9B5;
+    --ivory: #FCFAFD;
+    --cream: #F1EDF4;
+    --ink: #403749;
+    --muted: #81798A;
+    --white: #FFFFFF;
+    --border: rgba(169, 169, 181, 0.45);
+}
+
+
+/* ==================================================
    THEME 4 - ROYAL BURGUNDY & GOLD
    ================================================== */
 
@@ -44,24 +86,4 @@
     --muted: #827078;
     --white: #FFFFFF;
     --border: rgba(181, 139, 72, 0.45);
-}
-
-/* ==================================================
-   THEME 4 - lavender
-   ================================================== */
-
-:root[data-theme="lavender"] {
-    --forest: #655477;
-    --deep-green: #40344F;
-    --sage: #A99ABF;
-    --light-sage: #E5DDEB;
-    --pale-sage: #F5F1F7;
-    --champagne: #C9C9D0;
-    --gold: #A9A9B5;
-    --ivory: #FCFAFD;
-    --cream: #F1EDF4;
-    --ink: #403749;
-    --muted: #81798A;
-    --white: #FFFFFF;
-    --border: rgba(169, 169, 181, 0.45);
 }
