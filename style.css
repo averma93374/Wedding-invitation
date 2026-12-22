@@ -173,6 +173,97 @@ a {
 }
 
 
+/* =================================
+   SHRI GANESH VANDANA
+================================= */
+
+.ganesh-section {
+    padding: 65px 20px;
+    text-align: center;
+    background: var(--bg, #faf8f0);
+    position: relative;
+}
+
+.ganesh-content {
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.ganesh-heading {
+    font-family: serif;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--gold, #c6a15b);
+    margin-bottom: 18px;
+}
+
+.ganesh-art {
+    width: 125px;
+    height: 125px;
+    margin: 0 auto 22px;
+    color: var(--gold, #c6a15b);
+}
+
+.ganesh-art svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* ALL FOUR SHLOK LINES SAME SIZE */
+.ganesh-shlok {
+    font-family: serif;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.9;
+    color: var(--heading, #263f35);
+    text-align: center;
+    margin: 0 auto;
+}
+
+.ganesh-divider {
+    color: var(--gold, #c6a15b);
+    font-size: 23px;
+    margin: 20px 0;
+    letter-spacing: 7px;
+}
+
+.ganesh-footer {
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    color: var(--gold, #c6a15b);
+    margin-bottom: 8px;
+}
+
+.ganesh-blessing {
+    font-family: 'Great Vibes', cursive;
+    font-size: 25px;
+    color: var(--heading, #263f35);
+    margin-top: 8px;
+}
+
+@media (max-width: 600px) {
+
+    .ganesh-section {
+        padding: 45px 15px;
+    }
+
+    .ganesh-art {
+        width: 105px;
+        height: 105px;
+    }
+
+    .ganesh-shlok {
+        font-size: 21px;
+        line-height: 1.8;
+    }
+
+}
+
+
+
 /* ==================================================
    HERO SECTION
    ================================================== */
