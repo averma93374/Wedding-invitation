@@ -1,7 +1,7 @@
 
 /* =========================================
    AJAY & SRISHTI - WEDDING WEBSITE
-   COUNTDOWN + THEME SUPPORT
+   COUNTDOWN + SMOOTH NAVIGATION
    ========================================= */
 
 (function () {
@@ -9,10 +9,11 @@
 
     // Wedding date: 10 February 2027
     // Midnight Indian Standard Time (UTC +05:30)
-    const weddingDate = new Date("2027-02-10T00:00:00+05:30").getTime();
+    const weddingDate = new Date(
+        "2027-02-10T00:00:00+05:30"
+    ).getTime();
 
     function updateCountdown() {
-
         const now = Date.now();
         const distance = weddingDate - now;
 
@@ -21,8 +22,12 @@
         const minutesElement = document.getElementById("minutes");
         const secondsElement = document.getElementById("seconds");
 
-        if (!daysElement || !hoursElement ||
-            !minutesElement || !secondsElement) {
+        if (
+            !daysElement ||
+            !hoursElement ||
+            !minutesElement ||
+            !secondsElement
+        ) {
             return;
         }
 
@@ -58,17 +63,12 @@
         secondsElement.textContent = String(seconds).padStart(2, "0");
     }
 
-    // Start countdown immediately
     updateCountdown();
-
-    // Refresh every second
     setInterval(updateCountdown, 1000);
 
     // Smooth scrolling for navigation
     document.querySelectorAll('a[href^="#"]').forEach(function (link) {
-
         link.addEventListener("click", function (event) {
-
             const targetId = this.getAttribute("href");
 
             if (!targetId || targetId === "#") {
@@ -85,9 +85,7 @@
                     block: "start"
                 });
             }
-
         });
-
     });
 
 })();
