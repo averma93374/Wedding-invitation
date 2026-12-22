@@ -30,7 +30,7 @@
    THEME 4 - ROYAL BURGUNDY & GOLD
    ================================================== */
 
-:root[data-theme="terracotta"] {
+:root[data-theme="burgundy"] {
     --forest: #64283D;
     --deep-green: #3F1829;
     --sage: #9A5268;
@@ -46,5 +46,22 @@
     --border: rgba(181, 139, 72, 0.45);
 }
 
-
 /* ==================================================
+   THEME 4 - lavender
+   ================================================== */
+
+:root[data-theme="lavender"] {
+    --forest: #655477;
+    --deep-green: #40344F;
+    --sage: #A99ABF;
+    --light-sage: #E5DDEB;
+    --pale-sage: #F5F1F7;
+    --champagne: #C9C9D0;
+    --gold: #A9A9B5;
+    --ivory: #FCFAFD;
+    --cream: #F1EDF4;
+    --ink: #403749;
+    --muted: #81798A;
+    --white: #FFFFFF;
+    --border: rgba(169, 169, 181, 0.45);
+}
