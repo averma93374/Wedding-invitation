@@ -5,84 +5,118 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Ajay & Srishti — Royal Wedding Invitation | 10 February 2027">
+    <meta name="description" content="Ajay & Srishti — Royal Wedding Invitation | 10 February 2027 | Bareilly, UP">
+    
+    <!-- WHATSAPP AND SOCIAL MEDIA PREVIEW -->
+    <meta property="og:type" content="website">
+
+    <meta property="og:title" content="Ajay & Srishti | Wedding Invitation">
+
+    <meta property="og:description" content="With love and blessings, Verma & Sachdeva Family invite you to celebrate the wedding of Ajay & Srishti on 10 February 2027 at Bareilly.">
+
+    <meta property="og:url" content="https://averma93374.github.io/Wedding-template-1/">
+
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Ajay & Srishti | Wedding Invitation">
+    <meta name="twitter:description" content="Join us on 10 February 2027 in celebrating our beginning of forever.">
+
+    <meta name="theme-color" content="#263F35">
 
     <title>Ajay & Srishti | Royal Wedding Invitation</title>
 
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=DM+Sans:wght@400;500;600&family=Great+Vibes&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
 
-    <!-- Main Theme CSS -->
-    <link rel="stylesheet" href="style.css">
+    <!-- AUTOMATICALLY ROTATING WEDDING THEMES -->
+    <script>
+    (function () {
+        const themes = [
+            "sage",
+            "blue",
+            "burgundy"
+        ];
 
-    <!-- Ganesh Shloka Styling -->
-    <style>
-        .ganesh-shloka {
-            width: 100%;
-            text-align: center;
-            color: var(--gold);
-            font-family: 'Noto Serif Devanagari', serif;
-            font-size: clamp(15px, 2vw, 21px);
-            font-weight: 600;
-            line-height: 1.9;
-            padding: 22px 12px 18px;
-            margin: 0 auto;
-            transition: color 0.5s ease;
-        }
+        const key = "wedding_theme_index";
 
-        .ganesh-shloka div {
-            margin: 0;
-            padding: 0;
-        }
+        try {
+            let index = Number(localStorage.getItem(key));
 
-        @media (max-width: 600px) {
-            .ganesh-shloka {
-                font-size: 15px;
-                line-height: 2;
-                padding: 18px 8px 14px;
+            if (
+                !Number.isInteger(index) ||
+                index < 0 ||
+                index >= themes.length
+            ) {
+                index = 0;
             }
+
+            const selectedTheme = themes[index];
+
+            document.documentElement.setAttribute(
+                "data-theme",
+                selectedTheme
+            );
+
+            localStorage.setItem(
+                key,
+                String((index + 1) % themes.length)
+            );
+
+        } catch (error) {
+            document.documentElement.setAttribute(
+                "data-theme",
+                "sage"
+            );
         }
-    </style>
+    })();
+    </script>
+
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <div class="top-pattern"></div>
+<div class="top-pattern"></div>
 
-    <!-- Navigation -->
-    <nav class="nav">
-        <a class="brand" href="#home">A<span>&</span>S</a>
+<!-- NAVIGATION -->
+<nav class="nav">
 
-        <div class="nav-links">
-            <a href="#story">Our Story</a>
-            <a href="#events">Celebrations</a>
-            <a href="#photos">Photos</a>
-            <a href="#venue">Venue</a>
-            <a href="#rsvp">RSVP</a>
-        </div>
-    </nav>
+    <a class="brand" href="#home">
+        A<span>&</span>S
+    </a>
 
-    <main>
+    <div class="nav-links">
+        <a href="#story">Our Story</a>
+        <a href="#events">Celebrations</a>
+        <a href="#photos">Photos</a>
+        <a href="#venue">Venue</a>
+        <a href="#rsvp">RSVP</a>
+    </div>
 
-        <!-- Hero Section -->
-        <section id="home" class="hero">
+</nav>
 
-            <div class="elephant elephant-left">♘</div>
-            <div class="elephant elephant-right">♘</div>
+<main>
 
-            <div class="mandala"></div>
+    <!-- <!-- SHRI GANESH VANDANA -->
+    <section class="ganesh-section">
+    <img
+        src="ganesh-ji.png"
+        alt="Lord Ganesha – Shubh Aarambh"
+        class="ganesh-image"
+    >
+    </section>
+ -->
 
-            <!-- Ganesh Ji Shloka -->
-            <div class="ganesh-shloka">
-                <div>॥ श्री गणेशाय नमः ॥</div>
-                <div>वक्रतुण्ड महाकाय सूर्यकोटि समप्रभः।</div>
-                <div>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥</div>
-            </div>
+    <!-- HERO -->
+    <section id="home" class="hero">
 
-            <!-- Wedding Heading -->
+        <div class="elephant elephant-left">♘</div>
+        <div class="elephant elephant-right">♘</div>
+        <div class="mandala"></div>
+
+        <div class="hero-content">
+
             <p class="eyebrow">Divine Wedding Celebration</p>
 
             <h1>Ajay <span>&</span> Srishti</h1>
@@ -91,7 +125,9 @@
                 10 <b>•</b> February <b>•</b> 2027
             </p>
 
-            <p class="hero-place">Bareilly, Uttar Pradesh</p>
+            <p class="hero-place">
+                Bareilly, Uttar Pradesh
+            </p>
 
             <div class="ornament">
                 ✦ ───────── ❖ ───────── ✦
@@ -106,300 +142,345 @@
                 Explore the Celebration
             </a>
 
-            <div class="scroll">
-                SCROLL TO DISCOVER <span>↓</span>
+        </div>
+
+        <div class="scroll">
+            SCROLL TO DISCOVER <span>↓</span>
+        </div>
+
+    </section>
+
+
+    <!-- COUNTDOWN -->
+    <section class="countdown-section">
+
+        <p class="eyebrow">THE COUNTDOWN</p>
+
+        <h2>Until Our Forever Begins</h2>
+
+        <div id="countdown" class="countdown">
+
+            <div>
+                <strong id="days">000</strong>
+                <span>DAYS</span>
             </div>
 
-        </section>
+            <i>:</i>
 
-
-        <!-- Countdown -->
-        <section class="countdown-section">
-
-            <p class="eyebrow">THE COUNTDOWN</p>
-
-            <h2>Until Our Forever Begins</h2>
-
-            <div id="countdown" class="countdown">
-
-                <div>
-                    <strong id="days">000</strong>
-                    <span>DAYS</span>
-                </div>
-
-                <i>:</i>
-
-                <div>
-                    <strong id="hours">00</strong>
-                    <span>HOURS</span>
-                </div>
-
-                <i>:</i>
-
-                <div>
-                    <strong id="minutes">00</strong>
-                    <span>MINUTES</span>
-                </div>
-
-                <i>:</i>
-
-                <div>
-                    <strong id="seconds">00</strong>
-                    <span>SECONDS</span>
-                </div>
-
-            </div>
-        </section>
-
-
-        <!-- Our Story -->
-        <section id="story" class="section story">
-
-            <div class="section-heading">
-                <p class="eyebrow">A NEW CHAPTER</p>
-
-                <h2>Two hearts, one beautiful journey</h2>
-
-                <div class="divider">❖</div>
+            <div>
+                <strong id="hours">00</strong>
+                <span>HOURS</span>
             </div>
 
-            <div class="story-grid">
+            <i>:</i>
 
-                <div class="story-copy">
-                    <center>
-
-                        <p>
-                            Some journeys begin with a moment,
-                            some with a smile, and some simply
-                            feel meant to be.
-                        </p>
-
-                        <p>
-                            We are delighted to invite our family
-                            and friends to witness the beginning
-                            of our forever as we celebrate love,
-                            laughter, traditions and togetherness.
-                        </p>
-
-                        <p class="script">
-                            With love,<br>
-                            <b>Ajay & Srishti</b>
-                        </p>
-
-                    </center>
-                </div>
-
-            </div>
-        </section>
-
-
-        <!-- Celebrations -->
-        <section id="events" class="section events">
-
-            <div class="section-heading">
-                <p class="eyebrow">THE CELEBRATIONS</p>
-
-                <h2>Join us for every chapter</h2>
-
-                <div class="divider">❖</div>
+            <div>
+                <strong id="minutes">00</strong>
+                <span>MINUTES</span>
             </div>
 
-            <div class="event-grid">
+            <i>:</i>
 
-                <article class="event-card">
-
-                    <div class="event-icon">☀</div>
-
-                    <p class="event-date">8th FEB 2027</p>
-
-                    <h3>Haldi</h3>
-
-                    <p>
-                        A joyful celebration of colour,
-                        blessings and laughter with our loved ones.
-                    </p>
-
-                    <p class="small-note">Venue: At Home</p>
-
-                </article>
-
-
-                <article class="event-card">
-
-                    <div class="event-icon">✿</div>
-
-                    <p class="event-date">8th FEB 2027</p>
-
-                    <h3>Mehndi</h3>
-
-                    <p>
-                        Henna, music, family and beautiful
-                        traditions as the festivities begin.
-                    </p>
-
-                    <p class="small-note">Venue: At Home</p>
-
-                </article>
-
-
-                <article class="event-card featured">
-
-                    <div class="event-icon">♕</div>
-
-                    <p class="event-date">10 FEBRUARY 2027</p>
-
-                    <h3>Wedding</h3>
-
-                    <p>
-                        The day our forever begins.
-                        Come celebrate with us and bless our new journey.
-                    </p>
-
-                    <p class="small-note">Wedding Ceremony: 8:00 PM</p>
-
-                </article>
-
+            <div>
+                <strong id="seconds">00</strong>
+                <span>SECONDS</span>
             </div>
 
-        </section>
+        </div>
+
+    </section>
 
 
-        <!-- Wedding Venue -->
-        <section id="venue" class="section venue">
+    <!-- OUR STORY -->
+    <section id="story" class="section story">
 
-            <div class="venue-card">
+        <div class="section-heading">
 
-                <div class="venue-art">
+            <p class="eyebrow">A NEW CHAPTER</p>
 
-                    <div class="mini-elephants">
-                        ♘ &nbsp; ♘
-                    </div>
+            <h2>Two hearts, one beautiful journey</h2>
 
-                    <p class="eyebrow">THE VENUE</p>
+            <div class="divider">❖</div>
 
-                    <h2>
-                        <span>Jass Grand Hotel</span>
-                    </h2>
+        </div>
 
-                    <div class="divider">❖</div>
+        <div class="story-grid">
 
-                    <p>
-                        Stadium Road, D.D. Puram<br>
-                        Bareilly, Uttar Pradesh
-                    </p>
+            <div class="story-copy">
 
-                    <a
-                        class="gold-btn dark"
-                        target="_blank"
-                        rel="noopener"
-                        href="https://maps.app.goo.gl/uivLuofnjLdwWxRw6"
-                    >
-                        Open in Google Maps
-                    </a>
+                <p>
+                    Every beautiful story is written by destiny, and ours is a journey of love, trust and togetherness.
+                </p>
 
-                </div>
+                <p>
+                    We invite you to join our families in celebrating this beautiful occasion and shower us with your love and blessings as we begin our journey together.
+                </p>
 
-            </div>
-
-        </section>
-
-
-        <!-- Photo Gallery -->
-        <section id="photos" class="gallery section">
-
-            <div class="section-heading">
-
-                <p class="eyebrow">MEMORIES</p>
-
-                <h2>Wedding Photo Gallery</h2>
-
-                <div class="divider">❖</div>
-
-                <p class="small-note">
-                    We will keep adding our favourite moments here.
-                    Open the album to view and download photos from Google Drive.
+                <p class="script">
+                    With love,<br>
+                    <b>Ajay & Srishti</b>
                 </p>
 
             </div>
 
-            <div class="drive-gallery-card">
+        </div>
 
-                <div class="drive-icon">📸</div>
+    </section>
 
-                <div>
 
-                    <p class="eyebrow">Ajay & Srishti</p>
+    <!-- CELEBRATIONS -->
+    <section id="events" class="section events">
 
-                    <h3>All Wedding Memories</h3>
+        <div class="section-heading">
 
-                    <p>
-                        Haldi • Mehndi • Sangeet • Wedding • Engagement
-                    </p>
+            <p class="eyebrow">THE CELEBRATIONS</p>
 
+            <h2>Join us for every chapter</h2>
+
+            <div class="divider">❖</div>
+
+        </div>
+
+        <div class="event-grid">
+
+            <!-- HALDI -->
+            <article class="event-card">
+
+                <div class="event-icon">☀</div>
+
+                <p class="event-date">8th FEB 2027</p>
+
+                <h3>Haldi</h3>
+
+                <p>
+                    A joyful celebration of colour, blessings
+                    and laughter with our loved ones.
+                </p>
+                
+                <div class="divider">❖</div>
+
+            </article>
+
+
+            <!-- MEHNDI -->
+            <article class="event-card">
+
+                <div class="event-icon">✿</div>
+
+                <p class="event-date">8th FEB 2027</p>
+
+                <h3>Mehndi</h3>
+
+                <p>
+                    Henna, music, family and beautiful traditions
+                    as the festivities begin.
+                </p>
+                                
+                <div class="divider">❖</div>
+
+            </article>
+
+
+            <!-- WEDDING -->
+            <article class="event-card featured">
+
+                <div class="event-icon">♕</div>
+
+                <p class="event-date">10 FEBRUARY 2027</p>
+
+                <h3>Wedding</h3>
+
+                <p>
+                    The day our forever begins. Come celebrate
+                    with us and bless our new journey.
+                </p>
+
+                <div class="divider">❖</div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- VENUE -->
+    <section id="venue" class="section venue">
+
+        <div class="venue-card">
+
+            <div class="venue-art">
+
+                <div class="mini-elephants">
+                ♛ 
+                
                 </div>
 
-                <a
-                    id="driveButton"
-                    class="gold-btn"
-                    href="PASTE_YOUR_GOOGLE_DRIVE_LINK_HERE"
-                    target="_blank"
-                    rel="noopener"
-                >
-                    View & Download Photos
+                <p class="eyebrow">THE VENUE</p>
+
+                <h2>Jass Grand Hotel</h2>
+
+                <div class="divider">❖</div>
+
+                <p>
+                    Stadium Road, D.D. Puram<br>
+                    Bareilly, Uttar Pradesh
+                </p>
+
+                <p><strong>Wedding Ceremony</strong></p>
+
+                <p>10 February 2027 | 8:00 PM</p>
+
+                <a class="gold-btn dark"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   href="https://maps.app.goo.gl/uivLuofnjLdwWxRw6">
+
+                    Open in Google Maps
+
                 </a>
 
             </div>
 
-        </section>
+        </div>
+
+    </section>
 
 
-        <!-- RSVP -->
-        <section id="rsvp" class="section rsvp">
+    <!-- PHOTO GALLERY -->
+    <section id="photos" class="gallery section">
 
-            <div class="rsvp-card">
+        <div class="section-heading">
 
-                <p class="eyebrow">YOUR PRESENCE IS OUR GIFT</p>
+            <p class="eyebrow">MEMORIES</p>
 
-                <h2>Will you join us?</h2>
+            <h2>Wedding Photo Gallery</h2>
+
+            <div class="divider">❖</div>
+
+            <p class="small-note">
+                We will keep adding our favourite moments here.
+                Open the album to view and download photos from Google Drive.
+            </p>
+
+        </div>
+
+        <div class="drive-gallery-card">
+
+            <div class="drive-icon">📸</div>
+
+            <div class="drive-content">
+
+                <p class="eyebrow">Ajay & Srishti</p>
+
+                <h3>All Wedding Memories</h3>
 
                 <p>
-                    We cannot wait to celebrate this beautiful day with you.
+                    Haldi • Mehndi • Sangeet • Wedding • Engagement
                 </p>
 
-                <a class="gold-btn" href="tel:+918610969697">
+            </div>
+
+            <a id="driveButton"
+               class="gold-btn"
+               href="https://drive.google.com/drive/folders/1F7W5XeUFp-tFiycYnk5KjOVzz40V2EZc"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                View & Download Photos
+
+            </a>
+
+        </div>
+
+        <p class="drive-note">
+            Photos will open in Google Drive. Guests can view the album
+            and download the pictures you choose to share.
+        </p>
+
+    </section>
+
+
+    <!-- RSVP -->
+    <section id="rsvp" class="section rsvp">
+
+        <div class="rsvp-card">
+
+            <p class="eyebrow">
+                YOUR PRESENCE IS OUR GIFT
+            </p>
+
+            <h2>Will you join us?</h2>
+
+            <p>
+                We cannot wait to celebrate this beautiful day with you.
+            </p>
+
+            <div class="rsvp-buttons">
+
+                <a class="gold-btn" href="tel:+919557741097">
                     Call to RSVP
                 </a>
 
-                <a
-                    class="whatsapp"
-                    target="_blank"
-                    rel="noopener"
-                    href="https://wa.me/918610969697?text=Hello%20Ajay%2C%20I%27d%20love%20to%20RSVP%20for%20your%20wedding"
-                >
+                <a class="whatsapp"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   href="https://wa.me/919557741097?text=Hello%20Ajay%2C%20I%27d%20love%20to%20RSVP%20for%20your%20wedding">
+
                     WhatsApp RSVP
+
                 </a>
 
             </div>
 
-        </section>
+        </div>
 
-    </main>
+    </section>
+
+    <!-- FAMILY BLESSINGS -->
+<section class="section family-blessings">
+
+    <div class="section-heading">
+
+        <p class="eyebrow">WITH LOVE & REGARDS</p>
+
+        <h2>Verma & Sachdeva Family</h2>
+
+        <div class="divider">❖</div>
+
+        <!-- <p class="small-note">
+            With love, blessings and warm regards,
+            we look forward to celebrating this beautiful
+            occasion with you.
+        </p> -->
+
+        <!-- <p class="script">
+            Verma Family & Sachdeva Family
+        </p> -->
+
+    </div>
+
+</section>
+    
+</main>
 
 
-    <!-- Footer -->
-    <footer>
+<!-- FOOTER -->
+<footer>
 
-        <div class="brand">A <span>&</span> S</div>
+    <div class="brand">
+        A <span>&</span> S
+    </div>
 
-        <p>10 • 02 • 2027</p>
+    <p>10 • 02 • 2027</p>
 
-        <p>Made with love for our forever.</p>
+    <p>Made with love for our forever.</p>
 
-    </footer>
+</footer>
 
 
-    <!-- Existing Theme and Countdown JavaScript -->
-    <script src="script.js"></script>
+<!-- JAVASCRIPT -->
+<script src="script.js"></script>
 
 </body>
 </html>
